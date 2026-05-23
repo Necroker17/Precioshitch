@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hitch Mindset — Arquitectura de Precios & Bundles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #0a0a0a;
+  --white: #f5f2ed;
+  --orange: #E8622A;
+  --orange-dim: #c04e1e;
+  --gray1: #111111;
+  --gray2: #1a1a1a;
+  --gray3: #252525;
+  --gray4: #333333;
+  --gray5: #555555;
+  --gray6: #888888;
+  --gray7: #aaaaaa;
+  --green: #2ECC8F;
+  --green-dim: #1a7a55;
+  --blue: #4A9EE8;
+  --purple: #9B6EE8;
+  --pink: #E86E9B;
+  --gold: #E8C42A;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── HEADER ── */
+.header {
+  background: var(--gray1);
+  border-bottom: 1px solid var(--gray4);
+  padding: 0 2.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: .12em;
+  color: var(--orange);
+}
+.logo span { color: var(--white); }
+.nav-pills {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.nav-pill {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 5px 13px;
+  border-radius: 20px;
+  border: 1px solid var(--gray4);
+  background: transparent;
+  color: var(--gray6);
+  cursor: pointer;
+  transition: all .2s;
+  white-space: nowrap;
+  font-family: 'DM Sans', sans-serif;
+}
+.nav-pill:hover { border-color: var(--gray5); color: var(--gray7); }
+.nav-pill.active { background: var(--orange); border-color: var(--orange); color: #fff; font-weight: 600; }
+
+/* ── HERO ── */
+.hero {
+  background: var(--gray1);
+  padding: 4rem 2.5rem 3rem;
+  border-bottom: 1px solid var(--gray3);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: 'HITCH';
+  position: absolute;
+  right: -20px;
+  top: -20px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 220px;
+  color: rgba(255,255,255,.02);
+  pointer-events: none;
+  line-height: 1;
+}
+.hero-tag {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: .75rem;
+}
+.hero h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(40px, 6vw, 72px);
+  letter-spacing: .04em;
+  line-height: .95;
+  margin-bottom: 1rem;
+}
+.hero h1 em { color: var(--orange); font-style: normal; }
+.hero-sub {
+  font-size: 14px;
+  color: var(--gray6);
+  max-width: 600px;
+  line-height: 1.7;
+}
+.hero-stats {
+  display: flex;
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+  flex-wrap: wrap;
+}
+.hstat { border-left: 2px solid var(--orange); padding-left: 1rem; }
+.hstat-n { font-family: 'Bebas Neue', sans-serif; font-size: 32px; color: var(--orange); line-height: 1; }
+.hstat-l { font-size: 11px; color: var(--gray6); text-transform: uppercase; letter-spacing: .08em; margin-top: 2px; }
+
+/* ── SECTIONS ── */
+.section { display: none; padding: 2.5rem; animation: fadeIn .25s ease; }
+.section.visible { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+.sec-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px;
+  letter-spacing: .06em;
+  margin-bottom: .25rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.sec-sub { font-size: 13px; color: var(--gray6); margin-bottom: 2rem; }
+
+/* ── CARDS ── */
+.grid { display: grid; gap: 12px; margin-bottom: 2rem; }
+.g2 { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.g3 { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.g4 { grid-template-columns: repeat(4, 1fr); }
+
+.card {
+  background: var(--gray2);
+  border: 1px solid var(--gray3);
+  border-radius: 10px;
+  padding: 1.25rem;
+  position: relative;
+  transition: border-color .2s, transform .2s;
+}
+.card:hover { border-color: var(--gray4); transform: translateY(-1px); }
+.card.green { border-color: var(--green-dim); }
+.card.green:hover { border-color: var(--green); }
+.card.orange { border-color: #7a3010; }
+.card.orange:hover { border-color: var(--orange); }
+.card.blue { border-color: #1a3a5a; }
+.card.blue:hover { border-color: var(--blue); }
+.card.purple { border-color: #3d2a6a; }
+.card.purple:hover { border-color: var(--purple); }
+.card.pink { border-color: #5a1a38; }
+.card.pink:hover { border-color: var(--pink); }
+.card.gold { border-color: #5a4a10; }
+.card.gold:hover { border-color: var(--gold); }
+
+.card-eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-bottom: .65rem;
+}
+.card-eyebrow.g { color: var(--green); }
+.card-eyebrow.o { color: var(--orange); }
+.card-eyebrow.b { color: var(--blue); }
+.card-eyebrow.p { color: var(--purple); }
+.card-eyebrow.pk { color: var(--pink); }
+.card-eyebrow.go { color: var(--gold); }
+.card-eyebrow.dim { color: var(--gray5); }
+
+.card-items { font-size: 12px; color: var(--gray6); line-height: 1.8; margin-bottom: .75rem; }
+.badges { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: .65rem; }
+.badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+.badge.ship { background: rgba(46,204,143,.12); color: var(--green); border: 1px solid rgba(46,204,143,.25); }
+.badge.playlist { background: rgba(74,158,232,.12); color: var(--blue); border: 1px solid rgba(74,158,232,.25); }
+.badge.noship { background: rgba(136,136,136,.1); color: var(--gray6); border: 1px solid var(--gray3); }
+
+.price-big {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 30px;
+  letter-spacing: .04em;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+.price-strike { font-size: 11px; color: var(--gray5); text-decoration: line-through; margin-bottom: 3px; }
+.price-save { font-size: 11px; color: var(--green); font-weight: 600; margin-bottom: .75rem; }
+
+.divider { border: none; border-top: 1px solid var(--gray3); margin: .65rem 0; }
+
+.stat { display: flex; justify-content: space-between; font-size: 11px; padding: 2px 0; }
+.stat-l { color: var(--gray6); }
+.stat-v { font-weight: 600; color: var(--white); }
+.stat-v.g { color: var(--green); }
+.stat-v.o { color: var(--orange); }
+
+.card-note { font-size: 10px; color: var(--gray5); font-style: italic; margin-top: 8px; line-height: 1.5; }
+
+/* ── INSIGHT BOX ── */
+.insight {
+  background: var(--gray2);
+  border-left: 3px solid var(--orange);
+  border-radius: 0 8px 8px 0;
+  padding: 1rem 1.25rem;
+  font-size: 13px;
+  color: var(--gray7);
+  line-height: 1.7;
+  margin-bottom: 1.75rem;
+}
+.insight strong { color: var(--white); font-weight: 600; }
+.insight.green { border-left-color: var(--green); }
+.insight.blue { border-left-color: var(--blue); }
+
+/* ── TABLE ── */
+.tbl-wrap { background: var(--gray2); border: 1px solid var(--gray3); border-radius: 10px; overflow-x: auto; margin-bottom: 2rem; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+thead tr { border-bottom: 1px solid var(--gray3); }
+th { padding: 10px 14px; text-align: left; font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--gray5); white-space: nowrap; }
+td { padding: 10px 14px; border-bottom: 1px solid var(--gray3); color: var(--gray7); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(255,255,255,.02); }
+td.hl { color: var(--green); font-weight: 600; font-family: 'DM Mono', monospace; }
+td.ho { color: var(--orange); font-weight: 600; font-family: 'DM Mono', monospace; }
+td.hp { color: var(--purple); font-weight: 600; font-family: 'DM Mono', monospace; }
+td.mono { font-family: 'DM Mono', monospace; }
+td .rank { font-family: 'Bebas Neue', sans-serif; font-size: 18px; color: var(--gray4); }
+td .rank.top { color: var(--orange); }
+
+/* ── SECTION LABELS ── */
+.sl {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--gray5);
+  margin: 2rem 0 .9rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sl::after { content: ''; flex: 1; height: 1px; background: var(--gray3); }
+
+/* ── SHOPIFY STEPS ── */
+.steps { display: flex; flex-direction: column; gap: 0; margin-bottom: 2rem; }
+.step {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--gray3);
+  position: relative;
+}
+.step:last-child { border-bottom: none; }
+.step-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 42px;
+  color: var(--orange);
+  line-height: 1;
+  min-width: 52px;
+  padding-top: 2px;
+}
+.step-body { flex: 1; }
+.step-title { font-weight: 600; font-size: 15px; margin-bottom: .35rem; }
+.step-desc { font-size: 13px; color: var(--gray6); line-height: 1.7; margin-bottom: .75rem; }
+.step-tip {
+  background: var(--gray3);
+  border-radius: 6px;
+  padding: .65rem .9rem;
+  font-size: 12px;
+  color: var(--gray7);
+  line-height: 1.6;
+}
+.step-tip strong { color: var(--white); }
+.step-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 20px;
+  margin-bottom: .5rem;
+}
+.step-tag.app { background: rgba(74,158,232,.15); color: var(--blue); border: 1px solid rgba(74,158,232,.25); }
+.step-tag.config { background: rgba(232,98,42,.15); color: var(--orange); border: 1px solid rgba(232,98,42,.25); }
+.step-tag.free { background: rgba(46,204,143,.15); color: var(--green); border: 1px solid rgba(46,204,143,.25); }
+
+code {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  background: var(--gray3);
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: var(--orange);
+}
+
+/* ── FOOTER ── */
+.footer {
+  border-top: 1px solid var(--gray3);
+  padding: 2rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 18px; color: var(--gray4); letter-spacing: .1em; }
+.footer-note { font-size: 11px; color: var(--gray5); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 700px) {
+  .header { padding: 0 1rem; flex-direction: column; height: auto; padding: .75rem 1rem; gap: .5rem; }
+  .section { padding: 1.5rem 1rem; }
+  .hero { padding: 2.5rem 1rem 2rem; }
+  .g4 { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo">HITCH <span>MINDSET</span></div>
+  <nav class="nav-pills">
+    <button class="nav-pill active" onclick="showSec('precios',this)">📋 Precios</button>
+    <button class="nav-pill" onclick="showSec('camiseta',this)">👕 Camiseta</button>
+    <button class="nav-pill" onclick="showSec('esqueleto',this)">🦴 Esqueleto</button>
+    <button class="nav-pill" onclick="showSec('top',this)">👙 Top</button>
+    <button class="nav-pill" onclick="showSec('pantH',this)">🩳 Pant. Hombre</button>
+    <button class="nav-pill" onclick="showSec('pantM',this)">🩳 Pant. Mujer</button>
+    <button class="nav-pill" onclick="showSec('sudadera',this)">🧥 Sudadera</button>
+    <button class="nav-pill" onclick="showSec('outfits',this)">✨ Outfits</button>
+    <button class="nav-pill" onclick="showSec('genero',this)">⚥ Género</button>
+    <button class="nav-pill" onclick="showSec('kits',this)">🔥 Kits</button>
+    <button class="nav-pill" onclick="showSec('ranking',this)">📊 Ranking</button>
+    <button class="nav-pill" onclick="showSec('shopify',this)">🛒 Shopify</button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Documento estratégico — Precios & Bundles 2025</div>
+  <h1>ARQUITECTURA<br>DE <em>PRECIOS</em><br>& BUNDLES</h1>
+  <p class="hero-sub">Estrategia completa de precios neuroventas, bundles simples por producto, outfits cruzados, líneas por género y kits temáticos. Todos los márgenes calculados con CPA, envío y costos logísticos incluidos.</p>
+  <div class="hero-stats">
+    <div class="hstat"><div class="hstat-n">6</div><div class="hstat-l">Productos</div></div>
+    <div class="hstat"><div class="hstat-n">30+</div><div class="hstat-l">Bundles</div></div>
+    <div class="hstat"><div class="hstat-n">55%</div><div class="hstat-l">Margen máx.</div></div>
+    <div class="hstat"><div class="hstat-n">$449.9k</div><div class="hstat-l">Ticket máx.</div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ PRECIOS BASE ═══════════════════════════════ -->
+<div id="sec-precios" class="section visible">
+  <div class="sec-title">📋 <span>Precios Base</span></div>
+  <p class="sec-sub">Tabla maestra · Precios neuroventas · Lógica de ancla aplicada a todos los productos</p>
+
+  <div class="insight">
+    <strong>Regla de oro aplicada a todos los productos.</strong> Precio base termina en 900 (sin envío gratis). Precio ancla = base + $20.000 de envío + playlist de Spotify — el cliente siente que ahorra $20.000 y recibe algo extra, con costo $0 para ti. Pack 2 = 2 × ancla − ~$20k. Pack 3 = precio unitario igual al base, pero con envío gratis incluido.
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Costo prod.</th>
+          <th>Precio técnico</th>
+          <th>Precio base (neuro)</th>
+          <th>Precio ancla (+envío+playlist)</th>
+          <th>Ganancia ancla</th>
+          <th>Margen ancla</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Camiseta Athletic Survival</td><td class="mono">$39.210</td><td class="mono">$100.000</td><td class="ho">$99.900</td><td class="hl">$119.900</td><td class="hl">$60.690</td><td class="hl">50,6%</td></tr>
+        <tr><td>Esqueleto Cerrado</td><td class="mono">$34.710</td><td class="mono">$95.000</td><td class="ho">$94.900</td><td class="hl">$114.900</td><td class="hl">$60.190</td><td class="hl">52,4%</td></tr>
+        <tr><td>Top Cruzado</td><td class="mono">$33.870</td><td class="mono">$93.000</td><td class="ho">$92.900</td><td class="hl">$112.900</td><td class="hl">$59.030</td><td class="hl">52,3%</td></tr>
+        <tr><td>Pantaloneta Athletic Band</td><td class="mono">$51.210</td><td class="mono">$118.000</td><td class="ho">$117.900</td><td class="hl">$137.900</td><td class="hl">$66.690</td><td class="hl">48,4%</td></tr>
+        <tr><td>Pantaloneta Lady</td><td class="mono">$53.420</td><td class="mono">$120.600</td><td class="ho">$119.900</td><td class="hl">$139.900</td><td class="hl">$66.480</td><td class="hl">47,5%</td></tr>
+        <tr><td>Sudadera Athletic Lifestyle</td><td class="mono">$120.910</td><td class="mono">$219.000</td><td class="ho">$219.900</td><td class="hl">$239.900</td><td class="hl">$98.990</td><td class="hl">41,3%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sl">Estructura de costos fijos (aplicada a todos)</div>
+  <div class="grid g4">
+    <div class="card"><div class="card-eyebrow o">CPA</div><div class="price-big">$15.000</div><div class="card-note">Costo de adquisición por cliente estimado</div></div>
+    <div class="card"><div class="card-eyebrow o">Admin</div><div class="price-big">$5.000</div><div class="card-note">Gastos administrativos por transacción</div></div>
+    <div class="card"><div class="card-eyebrow g">Envío</div><div class="price-big">$20.000</div><div class="card-note">Costo envío exitoso. En ancla lo asumes tú.</div></div>
+    <div class="card green"><div class="card-eyebrow g">Playlist</div><div class="price-big">$0</div><div class="card-note">Valor percibido alto · costo real cero</div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ CAMISETA ═══════════════════════════════ -->
+<div id="sec-camiseta" class="section">
+  <div class="sec-title">👕 <span>Camiseta Athletic Survival</span></div>
+  <p class="sec-sub">Costo producción: $39.210 · Colores: Negro, Blanco, Vinotinto, Verde militar, Azul oscuro</p>
+  <div class="insight"><strong>Ancla:</strong> $119.900 con envío + playlist. Pack 3 = $99.900/ud con envío — mismo precio base pero con envío gratis. Mensaje perfecto: <em>"3 camisetas con envío gratis al precio de siempre"</em>.</div>
+  <div class="grid g2">
+    <div class="card"><div class="card-eyebrow dim">★ Entrada</div>
+      <div class="card-items">1 camiseta</div>
+      <div class="badges"><span class="badge noship">Cliente paga envío</span></div>
+      <div class="price-big">$99.900</div><div class="price-strike">&nbsp;</div><div class="price-save">Precio base</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia</span><span class="stat-v g">$40.690</span></div>
+      <div class="stat"><span class="stat-l">Margen</span><span class="stat-v">40,7%</span></div>
+      <div class="card-note">Punto de entrada. Remarketing hacia packs.</div>
+    </div>
+    <div class="card green"><div class="card-eyebrow g">⭐ Ancla — 1 ud con envío</div>
+      <div class="card-items">1 camiseta + envío gratis + playlist</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span><span class="badge playlist">🎵 Playlist</span></div>
+      <div class="price-big">$119.900</div><div class="price-strike">$99.900 + $20.000 envío</div><div class="price-save">El cliente ahorra $20.000 + recibe playlist</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia</span><span class="stat-v g">$60.690</span></div>
+      <div class="stat"><span class="stat-l">Margen</span><span class="stat-v g">50,6%</span></div>
+      <div class="card-note">Ancla principal. La playlist cuesta $0 — valor percibido alto.</div>
+    </div>
+    <div class="card orange"><div class="card-eyebrow o">🔥 Pack 2 — Más popular</div>
+      <div class="card-items">2 camisetas · elige 2 colores distintos</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span></div>
+      <div class="price-big">$219.900</div><div class="price-strike">$239.800 (2 × $119.900)</div><div class="price-save">Ahorras $19.900 · $109.950 por unidad</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia total</span><span class="stat-v g">$101.480</span></div>
+      <div class="stat"><span class="stat-l">Margen</span><span class="stat-v">46,2%</span></div>
+      <div class="card-note">2 colores activa "las quiero todas". Negro + Vinotinto = combo estrella.</div>
+    </div>
+    <div class="card green"><div class="card-eyebrow g">💪 Pack 3 — Mejor valor</div>
+      <div class="card-items">3 camisetas · elige 3 colores distintos</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span></div>
+      <div class="price-big">$299.700</div><div class="price-strike">$359.700 (3 × $119.900)</div><div class="price-save">Ahorras $60.000 · $99.900 por unidad</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia total</span><span class="stat-v g">$122.100</span></div>
+      <div class="stat"><span class="stat-l">Margen</span><span class="stat-v">40,7%</span></div>
+      <div class="card-note">"3 camisetas con envío gratis al precio de siempre." Máxima sensación de ganancia.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ ESQUELETO ═══════════════════════════════ -->
+<div id="sec-esqueleto" class="section">
+  <div class="sec-title">🦴 <span>Esqueleto Cerrado</span></div>
+  <p class="sec-sub">Costo producción: $34.710 · Margen ancla: 52,4% — el más alto de la línea básica</p>
+  <div class="insight"><strong>Dato clave:</strong> El Esqueleto tiene el segundo costo de producción más bajo de la línea — eso se traduce en el mejor margen del ancla (52,4%). Ideal como upsell junto a la camiseta en pack de 2 prendas.</div>
+  <div class="grid g2">
+    <div class="card"><div class="card-eyebrow dim">★ Entrada</div>
+      <div class="card-items">1 esqueleto</div>
+      <div class="badges"><span class="badge noship">Cliente paga envío</span></div>
+      <div class="price-big">$94.900</div><div class="price-strike">&nbsp;</div><div class="price-save">Precio base</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia</span><span class="stat-v g">$40.190</span></div>
+      <div class="stat"><span class="stat-l">Margen</span><span class="stat-v">42,4%</span></div>
+    </div>
+    <div class="card green"><div class="card-eyebrow g">⭐ Ancla — 1 ud con envío</div>
+      <div class="card-items">1 esqueleto + envío gratis + playlist</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span><span class="badge playlist">🎵 Playlist</span></div>
+      <div class="price-big">$114.900</div><div class="price-strike">$94.900 + $20.000 envío</div><div class="price-save">Ahorra $20.000 + playlist incluida</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia</span><span class="stat-v g">$60.190</span></div>
+      <div class="stat"><span class="stat-l">Margen</span><span class="stat-v g">52,4%</span></div>
+    </div>
+    <div class="card orange"><div class="card-eyebrow o">🔥 Pack 2</div>
+      <div class="card-items">2 esqueletos · 2 colores</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span></div>
+      <div class="price-big">$209.900</div><div class="price-strike">$229.800 (2 × $114.900)</div><div class="price-save">Ahorras $19.900 · $104.950/ud</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia total</span><span class="stat-v g">$100.480</span></div>
+      <div class="stat"><span class="stat-l">Margen</span><span class="stat-v">47,9%</span></div>
+    </div>
+    <div class="card green"><div class="card-eyebrow g">💪 Pack 3</div>
+      <div class="card-items">3 esqueletos · 3 colores</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span></div>
+      <div class="price-big">$284.700</div><div class="price-strike">$344.700 (3 × $114.900)</div><div class="price-save">Ahorras $60.000 · $94.900/ud</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia total</span><span class="stat-v g">$120.570</span></div>
+      <div class="stat"><span class="stat-l">Margen</span><span class="stat-v">42,4%</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ TOP ═══════════════════════════════ -->
+<div id="sec-top" class="section">
+  <div class="sec-title">👙 <span>Top Cruzado</span></div>
+  <p class="sec-sub">Costo producción: $33.870 · Prenda de menor costo — upsell natural hacia outfit con Pantaloneta Lady</p>
+  <div class="insight"><strong>Estrategia:</strong> El Top es la prenda más accesible. Funciona como entrada para la línea mujer y como upsell hacia el outfit completo Top + Pantaloneta Lady a $199.900.</div>
+  <div class="grid g2">
+    <div class="card"><div class="card-eyebrow dim">★ Entrada</div>
+      <div class="card-items">1 top cruzado</div>
+      <div class="badges"><span class="badge noship">Cliente paga envío</span></div>
+      <div class="price-big">$92.900</div><div class="price-strike">&nbsp;</div><div class="price-save">Precio base</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia</span><span class="stat-v g">$39.030</span></div>
+      <div class="stat"><span class="stat-l">Margen</span><span class="stat-v">42,0%</span></div>
+    </div>
+    <div class="card green"><div class="card-eyebrow g">⭐ Ancla</div>
+      <div class="card-items">1 top + envío gratis + playlist</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span><span class="badge playlist">🎵 Playlist</span></div>
+      <div class="price-big">$112.900</div><div class="price-strike">$92.900 + $20.000 envío</div><div class="price-save">Ahorra $20.000 + playlist</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia</span><span class="stat-v g">$59.030</span></div>
+      <div class="stat"><span class="stat-l">Margen</span><span class="stat-v g">52,3%</span></div>
+    </div>
+    <div class="card orange"><div class="card-eyebrow o">🔥 Pack 2</div>
+      <div class="card-items">2 tops · 2 colores</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span></div>
+      <div class="price-big">$205.900</div><div class="price-strike">$225.800 (2 × $112.900)</div><div class="price-save">Ahorras $19.900 · $102.950/ud</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia total</span><span class="stat-v g">$98.160</span></div>
+      <div class="stat"><span class="stat-l">Margen</span><span class="stat-v">47,7%</span></div>
+    </div>
+    <div class="card green"><div class="card-eyebrow g">💪 Pack 3</div>
+      <div class="card-items">3 tops · 3 colores</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span></div>
+      <div class="price-big">$278.700</div><div class="price-strike">$338.700 (3 × $112.900)</div><div class="price-save">Ahorras $60.000 · $92.900/ud</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia total</span><span class="stat-v g">$117.390</span></div>
+      <div class="stat"><span class="stat-l">Margen</span><span class="stat-v">42,1%</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ PANTALONETA H ═══════════════════════════════ -->
+<div id="sec-pantH" class="section">
+  <div class="sec-title">🩳 <span>Pantaloneta Athletic Band</span></div>
+  <p class="sec-sub">Costo producción: $51.210 · Mayor costo de la línea básica — los packs elevan el ticket promedio</p>
+  <div class="insight"><strong>Estrategia:</strong> La pantaloneta tiene el mayor costo entre prendas básicas. Venderla sola tiene el margen más bajo (39,6%) — los packs y outfits cruzados son clave para mejorar la rentabilidad por transacción.</div>
+  <div class="grid g2">
+    <div class="card"><div class="card-eyebrow dim">★ Entrada</div>
+      <div class="card-items">1 pantaloneta Band</div>
+      <div class="badges"><span class="badge noship">Cliente paga envío</span></div>
+      <div class="price-big">$117.900</div><div class="price-strike">&nbsp;</div><div class="price-save">Precio base</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia</span><span class="stat-v g">$46.690</span></div>
+      <div class="stat"><span class="stat-l">Margen</span><span class="stat-v">39,6%</span></div>
+    </div>
+    <div class="card green"><div class="card-eyebrow g">⭐ Ancla</div>
+      <div class="card-items">1 pantaloneta + envío gratis + playlist</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span><span class="badge playlist">🎵 Playlist</span></div>
+      <div class="price-big">$137.900</div><div class="price-strike">$117.900 + $20.000 envío</div><div class="price-save">Ahorra $20.000 + playlist</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia</span><span class="stat-v g">$66.690</span></div>
+      <div class="stat"><span class="stat-l">Margen</span><span class="stat-v g">48,4%</span></div>
+    </div>
+    <div class="card orange"><div class="card-eyebrow o">🔥 Pack 2</div>
+      <div class="card-items">2 pantalonetas · 2 colores</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span></div>
+      <div class="price-big">$255.900</div><div class="price-strike">$275.800 (2 × $137.900)</div><div class="price-save">Ahorras $19.900 · $127.950/ud</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia total</span><span class="stat-v g">$113.480</span></div>
+      <div class="stat"><span class="stat-l">Margen</span><span class="stat-v">44,3%</span></div>
+    </div>
+    <div class="card green"><div class="card-eyebrow g">💪 Pack 3</div>
+      <div class="card-items">3 pantalonetas · 3 colores</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span></div>
+      <div class="price-big">$353.700</div><div class="price-strike">$413.700 (3 × $137.900)</div><div class="price-save">Ahorras $60.000 · $117.900/ud</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia total</span><span class="stat-v g">$120.270</span></div>
+      <div class="stat"><span class="stat-l">Margen</span><span class="stat-v">40,1%</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ PANTALONETA M ═══════════════════════════════ -->
+<div id="sec-pantM" class="section">
+  <div class="sec-title">🩳 <span>Pantaloneta Lady Athletic Band</span></div>
+  <p class="sec-sub">Costo producción: $53.420 · Upsell natural: outfit mujer con Top Cruzado a $199.900</p>
+  <div class="insight"><strong>Estrategia:</strong> La Lady es la prenda de mayor costo en la línea. Su fortaleza está en los outfits cruzados — combinada con el Top genera el outfit mujer más rentable por precio accesible.</div>
+  <div class="grid g2">
+    <div class="card"><div class="card-eyebrow dim">★ Entrada</div>
+      <div class="card-items">1 pantaloneta Lady</div>
+      <div class="badges"><span class="badge noship">Cliente paga envío</span></div>
+      <div class="price-big">$119.900</div><div class="price-strike">&nbsp;</div><div class="price-save">Precio base</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia</span><span class="stat-v g">$46.480</span></div>
+      <div class="stat"><span class="stat-l">Margen</span><span class="stat-v">38,8%</span></div>
+    </div>
+    <div class="card green"><div class="card-eyebrow g">⭐ Ancla</div>
+      <div class="card-items">1 pantaloneta Lady + envío + playlist</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span><span class="badge playlist">🎵 Playlist</span></div>
+      <div class="price-big">$139.900</div><div class="price-strike">$119.900 + $20.000 envío</div><div class="price-save">Ahorra $20.000 + playlist</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia</span><span class="stat-v g">$66.480</span></div>
+      <div class="stat"><span class="stat-l">Margen</span><span class="stat-v g">47,5%</span></div>
+    </div>
+    <div class="card orange"><div class="card-eyebrow o">🔥 Pack 2</div>
+      <div class="card-items">2 pantalonetas Lady · 2 colores</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span></div>
+      <div class="price-big">$259.900</div><div class="price-strike">$279.800 (2 × $139.900)</div><div class="price-save">Ahorras $19.900 · $129.950/ud</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia total</span><span class="stat-v g">$113.060</span></div>
+      <div class="stat"><span class="stat-l">Margen</span><span class="stat-v">43,5%</span></div>
+    </div>
+    <div class="card green"><div class="card-eyebrow g">💪 Pack 3</div>
+      <div class="card-items">3 pantalonetas Lady · 3 colores</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span></div>
+      <div class="price-big">$359.700</div><div class="price-strike">$419.700 (3 × $139.900)</div><div class="price-save">Ahorras $60.000 · $119.900/ud</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia total</span><span class="stat-v g">$119.540</span></div>
+      <div class="stat"><span class="stat-l">Margen</span><span class="stat-v">40,1%</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ SUDADERA ═══════════════════════════════ -->
+<div id="sec-sudadera" class="section">
+  <div class="sec-title">🧥 <span>Sudadera Athletic Lifestyle</span></div>
+  <p class="sec-sub">Costo producción: $120.910 · Ticket más alto · Motor de rentabilidad en todos los bundles</p>
+  <div class="insight"><strong>La sudadera es el motor de ganancia.</strong> Cualquier bundle que la incluya supera $98k de ganancia. El pack de 2 sudaderas genera $218k de ganancia total. Combinada con Top o Camiseta crea los kits de mayor margen de toda la arquitectura.</div>
+  <div class="grid g2">
+    <div class="card"><div class="card-eyebrow dim">★ Entrada</div>
+      <div class="card-items">1 sudadera</div>
+      <div class="badges"><span class="badge noship">Cliente paga envío</span></div>
+      <div class="price-big">$219.900</div><div class="price-strike">&nbsp;</div><div class="price-save">Precio base</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia</span><span class="stat-v g">$78.990</span></div>
+      <div class="stat"><span class="stat-l">Margen</span><span class="stat-v">35,9%</span></div>
+    </div>
+    <div class="card green"><div class="card-eyebrow g">⭐ Ancla</div>
+      <div class="card-items">1 sudadera + envío gratis + playlist</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span><span class="badge playlist">🎵 Playlist</span></div>
+      <div class="price-big">$239.900</div><div class="price-strike">$219.900 + $20.000 envío</div><div class="price-save">Ahorra $20.000 + playlist</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia</span><span class="stat-v g">$98.990</span></div>
+      <div class="stat"><span class="stat-l">Margen</span><span class="stat-v g">41,3%</span></div>
+    </div>
+    <div class="card orange"><div class="card-eyebrow o">🔥 Pack 2</div>
+      <div class="card-items">2 sudaderas · 2 colores</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span></div>
+      <div class="price-big">$459.900</div><div class="price-strike">$479.800 (2 × $239.900)</div><div class="price-save">Ahorras $19.900 · $229.950/ud</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia total</span><span class="stat-v g">$218.080</span></div>
+      <div class="stat"><span class="stat-l">Margen</span><span class="stat-v">47,4%</span></div>
+    </div>
+    <div class="card green"><div class="card-eyebrow g">💪 Pack 3</div>
+      <div class="card-items">3 sudaderas · 3 colores</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span></div>
+      <div class="price-big">$659.700</div><div class="price-strike">$719.700 (3 × $239.900)</div><div class="price-save">Ahorras $60.000 · $219.900/ud</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia total</span><span class="stat-v g">$297.170</span></div>
+      <div class="stat"><span class="stat-l">Margen</span><span class="stat-v">45,0%</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ OUTFITS ═══════════════════════════════ -->
+<div id="sec-outfits" class="section">
+  <div class="sec-title">✨ <span>Outfits Completos</span></div>
+  <p class="sec-sub">Prendas combinadas · Un solo envío · Descuento visible vs compra separada</p>
+  <div class="insight"><strong>Lógica del outfit:</strong> Al comprar 2 prendas el cliente paga un solo envío. El ahorro visible es enorme (hasta $107k vs comprar cada una con su ancla). Tu margen mejora porque el CPA se absorbe una sola vez por transacción.</div>
+  <div class="grid g3">
+    <div class="card blue"><div class="card-eyebrow b">Outfit Hombre Base</div>
+      <div class="card-items">Camiseta Athletic Survival<br>+ Pantaloneta Athletic Band</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span><span class="badge playlist">🎵 Playlist</span></div>
+      <div class="price-big">$199.900</div><div class="price-strike">$257.800 individual</div><div class="price-save">Ahorras $57.900</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Costo prendas</span><span class="stat-v">$90.420</span></div>
+      <div class="stat"><span class="stat-l">Ganancia</span><span class="stat-v g">$89.480</span></div>
+      <div class="stat"><span class="stat-l">Margen</span><span class="stat-v">44,8%</span></div>
+    </div>
+    <div class="card pink"><div class="card-eyebrow pk">Outfit Mujer Base</div>
+      <div class="card-items">Top Cruzado<br>+ Pantaloneta Lady Athletic Band</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span><span class="badge playlist">🎵 Playlist</span></div>
+      <div class="price-big">$199.900</div><div class="price-strike">$252.800 individual</div><div class="price-save">Ahorras $52.900</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Costo prendas</span><span class="stat-v">$87.290</span></div>
+      <div class="stat"><span class="stat-l">Ganancia</span><span class="stat-v g">$92.610</span></div>
+      <div class="stat"><span class="stat-l">Margen</span><span class="stat-v">46,3%</span></div>
+    </div>
+    <div class="card blue"><div class="card-eyebrow b">Camiseta + Esqueleto</div>
+      <div class="card-items">Camiseta Athletic Survival<br>+ Esqueleto Cerrado</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span></div>
+      <div class="price-big">$189.900</div><div class="price-strike">$234.800 individual</div><div class="price-save">Ahorras $44.900</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia</span><span class="stat-v g">$95.980</span></div>
+      <div class="stat"><span class="stat-l">Margen</span><span class="stat-v">50,5%</span></div>
+    </div>
+    <div class="card pink"><div class="card-eyebrow pk">Top + Camiseta Mujer</div>
+      <div class="card-items">Top Cruzado<br>+ Camiseta Athletic Survival</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span></div>
+      <div class="price-big">$189.900</div><div class="price-strike">$232.800 individual</div><div class="price-save">Ahorras $42.900</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia</span><span class="stat-v g">$96.820</span></div>
+      <div class="stat"><span class="stat-l">Margen</span><span class="stat-v">51,0%</span></div>
+    </div>
+    <div class="card orange"><div class="card-eyebrow o">Outfit H Premium</div>
+      <div class="card-items">Camiseta + Pantaloneta Band<br>+ Sudadera Athletic Lifestyle</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span></div>
+      <div class="price-big">$389.900</div><div class="price-strike">$497.700 individual</div><div class="price-save">Ahorras $107.800</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia</span><span class="stat-v g">$197.780</span></div>
+      <div class="stat"><span class="stat-l">Margen</span><span class="stat-v">50,7%</span></div>
+    </div>
+    <div class="card purple"><div class="card-eyebrow p">Outfit M Premium</div>
+      <div class="card-items">Top Cruzado + Pantaloneta Lady<br>+ Sudadera Athletic Lifestyle</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span></div>
+      <div class="price-big">$389.900</div><div class="price-strike">$512.700 individual</div><div class="price-save">Ahorras $122.800</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia</span><span class="stat-v g">$161.700</span></div>
+      <div class="stat"><span class="stat-l">Margen</span><span class="stat-v">41,5%</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ GÉNERO ═══════════════════════════════ -->
+<div id="sec-genero" class="section">
+  <div class="sec-title">⚥ <span>Por Género</span></div>
+  <p class="sec-sub">Escalera de precios por línea — $199.900 → $279.900 → $389.900 → $449.900</p>
+  <div class="insight"><strong>La escalera funciona así:</strong> Cada escalón se siente accesible respecto al siguiente. La mayoría de los clientes compran el nivel 2 o 3 — son los de mayor ganancia por transacción y menor sensibilidad al precio.</div>
+
+  <div class="sl">Línea Hombre</div>
+  <div class="grid g2">
+    <div class="card blue"><div class="card-eyebrow b">H · Básico</div>
+      <div class="card-items">Camiseta + Pantaloneta Band</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span><span class="badge playlist">🎵 Playlist</span></div>
+      <div class="price-big">$199.900</div><div class="price-save">Ahorras $57.900 vs individual</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia</span><span class="stat-v g">$89.480</span></div><div class="stat"><span class="stat-l">Margen</span><span class="stat-v">44,8%</span></div>
+    </div>
+    <div class="card green"><div class="card-eyebrow g">H · Pro</div>
+      <div class="card-items">Camiseta + Esqueleto + Pantaloneta</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span></div>
+      <div class="price-big">$279.900</div><div class="price-save">Ahorras $72.800 vs individual</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia</span><span class="stat-v g">$134.770</span></div><div class="stat"><span class="stat-l">Margen</span><span class="stat-v">48,1%</span></div>
+    </div>
+    <div class="card orange"><div class="card-eyebrow o">H · Elite</div>
+      <div class="card-items">Camiseta + Pantaloneta + Sudadera</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span></div>
+      <div class="price-big">$389.900</div><div class="price-save">Ahorras $107.800 vs individual</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia</span><span class="stat-v g">$197.780</span></div><div class="stat"><span class="stat-l">Margen</span><span class="stat-v">50,7%</span></div>
+    </div>
+    <div class="card purple"><div class="card-eyebrow p">H · Full Kit</div>
+      <div class="card-items">Camiseta + Esqueleto + Pantaloneta + Sudadera</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span></div>
+      <div class="price-big">$449.900</div><div class="price-save">Ahorras $142.700 vs individual</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia</span><span class="stat-v g">$213.960</span></div><div class="stat"><span class="stat-l">Margen</span><span class="stat-v">47,6%</span></div>
+    </div>
+  </div>
+
+  <div class="sl">Línea Mujer</div>
+  <div class="grid g2">
+    <div class="card pink"><div class="card-eyebrow pk">M · Básico</div>
+      <div class="card-items">Top Cruzado + Pantaloneta Lady</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span><span class="badge playlist">🎵 Playlist</span></div>
+      <div class="price-big">$199.900</div><div class="price-save">Ahorras $52.900 vs individual</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia</span><span class="stat-v g">$92.610</span></div><div class="stat"><span class="stat-l">Margen</span><span class="stat-v">46,3%</span></div>
+    </div>
+    <div class="card green"><div class="card-eyebrow g">M · Pro</div>
+      <div class="card-items">Top + Pantaloneta Lady + Camiseta</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span></div>
+      <div class="price-big">$279.900</div><div class="price-save">Ahorras $92.800 vs individual</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia</span><span class="stat-v g">$126.800</span></div><div class="stat"><span class="stat-l">Margen</span><span class="stat-v">45,3%</span></div>
+    </div>
+    <div class="card orange"><div class="card-eyebrow o">M · Elite</div>
+      <div class="card-items">Top + Pantaloneta Lady + Sudadera</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span></div>
+      <div class="price-big">$389.900</div><div class="price-save">Ahorras $122.800 vs individual</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia</span><span class="stat-v g">$196.900</span></div><div class="stat"><span class="stat-l">Margen</span><span class="stat-v">50,5%</span></div>
+    </div>
+    <div class="card purple"><div class="card-eyebrow p">M · Full Kit</div>
+      <div class="card-items">Top + Camiseta + Pantaloneta Lady + Sudadera</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span></div>
+      <div class="price-big">$449.900</div><div class="price-save">Ahorras $182.700 vs individual</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia</span><span class="stat-v g">$216.000</span></div><div class="stat"><span class="stat-l">Margen</span><span class="stat-v">48,0%</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ KITS TEMÁTICOS ═══════════════════════════════ -->
+<div id="sec-kits" class="section">
+  <div class="sec-title">🔥 <span>Kits Temáticos</span></div>
+  <p class="sec-sub">El nombre vende el estilo de vida — no la prenda</p>
+  <div class="insight"><strong>Regla de los kits:</strong> El cliente no compra "camiseta + pantaloneta". Compra "Kit Gym Beast". El nombre crea identidad, reduce la sensibilidad al precio y activa la compra aspiracional. Úsalos como colecciones en Shopify.</div>
+  <div class="grid g3">
+    <div class="card orange"><div class="card-eyebrow o">🏋️ Kit Gym Beast</div>
+      <div class="card-items">Camiseta + Esqueleto + Pantaloneta Band</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span></div>
+      <div class="price-big">$279.900</div><div class="price-strike">$352.700 individual</div><div class="price-save">Ahorras $72.800</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia</span><span class="stat-v g">$134.770</span></div>
+      <div class="stat"><span class="stat-l">Margen</span><span class="stat-v">48,1%</span></div>
+      <div class="card-note">3 prendas para 3 días de gym distintos. Hombre intensivo.</div>
+    </div>
+    <div class="card green"><div class="card-eyebrow g">🌿 Kit Outdoor Lifestyle</div>
+      <div class="card-items">Camiseta Athletic Survival + Sudadera Athletic</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span></div>
+      <div class="price-big">$299.900</div><div class="price-strike">$359.800 individual</div><div class="price-save">Ahorras $59.900</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia</span><span class="stat-v g">$159.780</span></div>
+      <div class="stat"><span class="stat-l">Margen</span><span class="stat-v g">53,3% ⭐</span></div>
+      <div class="card-note">Solo 2 prendas. La sudadera arrastra el margen hacia arriba.</div>
+    </div>
+    <div class="card gold"><div class="card-eyebrow go">🔥 Kit Mujer Outdoor</div>
+      <div class="card-items">Top Cruzado + Sudadera Athletic</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span></div>
+      <div class="price-big">$299.900</div><div class="price-strike">$352.800 individual</div><div class="price-save">Ahorras $52.900</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia</span><span class="stat-v g">$165.020</span></div>
+      <div class="stat"><span class="stat-l">Margen</span><span class="stat-v g">55,0% 🏆</span></div>
+      <div class="card-note">El bundle de MAYOR margen de toda la arquitectura.</div>
+    </div>
+    <div class="card pink"><div class="card-eyebrow pk">💜 Kit Mujer Power</div>
+      <div class="card-items">Top + Pantaloneta Lady + Sudadera</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span></div>
+      <div class="price-big">$389.900</div><div class="price-strike">$512.700 individual</div><div class="price-save">Ahorras $122.800</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia</span><span class="stat-v g">$196.900</span></div>
+      <div class="stat"><span class="stat-l">Margen</span><span class="stat-v">50,5%</span></div>
+      <div class="card-note">Outfit completo mujer. El más aspiracional de la línea femenina.</div>
+    </div>
+    <div class="card blue"><div class="card-eyebrow b">🎽 Kit Entrenamiento Ligero</div>
+      <div class="card-items">Esqueleto Cerrado + Pantaloneta Band</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span><span class="badge playlist">🎵 Playlist</span></div>
+      <div class="price-big">$189.900</div><div class="price-strike">$252.800 individual</div><div class="price-save">Ahorras $62.900</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia</span><span class="stat-v g">$94.980</span></div>
+      <div class="stat"><span class="stat-l">Margen</span><span class="stat-v">50,0%</span></div>
+      <div class="card-note">Precio de entrada a kits. Ideal para días de calor.</div>
+    </div>
+    <div class="card purple"><div class="card-eyebrow p">⚡ Kit Survival Full</div>
+      <div class="card-items">Camiseta + Esqueleto + Pantaloneta + Sudadera</div>
+      <div class="badges"><span class="badge ship">🚚 Envío gratis</span></div>
+      <div class="price-big">$449.900</div><div class="price-strike">$592.600 individual</div><div class="price-save">Ahorras $142.700</div>
+      <div class="divider"></div>
+      <div class="stat"><span class="stat-l">Ganancia</span><span class="stat-v g">$213.960</span></div>
+      <div class="stat"><span class="stat-l">Margen</span><span class="stat-v">47,6%</span></div>
+      <div class="card-note">El cliente se viste de marca completo. Máximo ticket hombre.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ RANKING ═══════════════════════════════ -->
+<div id="sec-ranking" class="section">
+  <div class="sec-title">📊 <span>Ranking Completo</span></div>
+  <p class="sec-sub">Todos los bundles ordenados por ganancia total · Margen % destacado</p>
+  <div class="insight green"><strong>Los 2 bundles más rentables en % no son los más caros:</strong> Kit Mujer Outdoor (Top + Sudadera) tiene 55% de margen a $299.900 — ganas $165k con solo 2 prendas. Kit Outdoor Lifestyle le sigue con 53,3%. Ambos merecen posición destacada en la tienda.</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Bundle</th><th>Precio</th><th>Ganancia total</th><th>Margen %</th><th>Tipo</th></tr></thead>
+      <tbody>
+        <tr><td><span class="rank top">1</span></td><td>3× Sudadera</td><td class="mono">$659.700</td><td class="hl">$297.170</td><td class="mono">45,0%</td><td>Simple</td></tr>
+        <tr><td><span class="rank top">2</span></td><td>2× Sudadera</td><td class="mono">$459.900</td><td class="hl">$218.080</td><td class="mono">47,4%</td><td>Simple</td></tr>
+        <tr><td><span class="rank top">3</span></td><td>M · Full Kit</td><td class="mono">$449.900</td><td class="hl">$216.000</td><td class="mono">48,0%</td><td>Género</td></tr>
+        <tr><td><span class="rank top">4</span></td><td>Kit Survival Full / H · Full Kit</td><td class="mono">$449.900</td><td class="hl">$213.960</td><td class="mono">47,6%</td><td>Kit</td></tr>
+        <tr><td><span class="rank top">5</span></td><td>Outfit H Premium / H · Elite</td><td class="mono">$389.900</td><td class="hl">$197.780</td><td class="mono">50,7%</td><td>Outfit</td></tr>
+        <tr><td><span class="rank top">6</span></td><td>Kit Mujer Power / M · Elite</td><td class="mono">$389.900</td><td class="hl">$196.900</td><td class="mono">50,5%</td><td>Kit</td></tr>
+        <tr><td><span class="rank">7</span></td><td>🏆 Kit Mujer Outdoor (Top+Suda)</td><td class="mono">$299.900</td><td class="hp">$165.020</td><td class="hp">55,0%</td><td>Kit ⭐</td></tr>
+        <tr><td><span class="rank">8</span></td><td>Kit Outdoor Lifestyle (Cam+Suda)</td><td class="mono">$299.900</td><td class="hp">$159.780</td><td class="hp">53,3%</td><td>Kit ⭐</td></tr>
+        <tr><td><span class="rank">9</span></td><td>H · Pro / Kit Gym Beast</td><td class="mono">$279.900</td><td class="hl">$134.770</td><td class="mono">48,1%</td><td>Outfit</td></tr>
+        <tr><td><span class="rank">10</span></td><td>M · Pro</td><td class="mono">$279.900</td><td class="hl">$126.800</td><td class="mono">45,3%</td><td>Género</td></tr>
+        <tr><td><span class="rank">11</span></td><td>3× Camiseta</td><td class="mono">$299.700</td><td class="hl">$122.100</td><td class="mono">40,7%</td><td>Simple</td></tr>
+        <tr><td><span class="rank">12</span></td><td>3× Pantaloneta Lady</td><td class="mono">$359.700</td><td class="hl">$119.540</td><td class="mono">40,1%</td><td>Simple</td></tr>
+        <tr><td><span class="rank">13</span></td><td>2× Pantaloneta H</td><td class="mono">$255.900</td><td class="hl">$113.480</td><td class="mono">44,3%</td><td>Simple</td></tr>
+        <tr><td><span class="rank">14</span></td><td>2× Pantaloneta Lady</td><td class="mono">$259.900</td><td class="hl">$113.060</td><td class="mono">43,5%</td><td>Simple</td></tr>
+        <tr><td><span class="rank">15</span></td><td>2× Camiseta</td><td class="mono">$219.900</td><td class="hl">$101.480</td><td class="mono">46,2%</td><td>Simple</td></tr>
+        <tr><td><span class="rank">16</span></td><td>Camiseta + Esqueleto / Top + Camiseta</td><td class="mono">$189.900</td><td class="hl">$95.980–$96.820</td><td class="mono">50,5–51%</td><td>Outfit</td></tr>
+        <tr><td><span class="rank">17</span></td><td>1× Sudadera + envío + playlist</td><td class="mono">$239.900</td><td class="hl">$98.990</td><td class="mono">41,3%</td><td>Ancla</td></tr>
+        <tr><td><span class="rank">18</span></td><td>Outfit Mujer / H Base</td><td class="mono">$199.900</td><td class="hl">$89.480–$92.610</td><td class="mono">44–46%</td><td>Outfit</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ SHOPIFY ═══════════════════════════════ -->
+<div id="sec-shopify" class="section">
+  <div class="sec-title">🛒 <span>Guía Shopify</span></div>
+  <p class="sec-sub">Paso a paso para configurar bundles, envío gratis condicional y playlist digital en tu tienda</p>
+
+  <div class="insight blue"><strong>Resumen de lo que vas a configurar:</strong> Productos individuales con variantes de color/talla → Bundles como productos separados con selector por prenda → Envío gratis condicional (por monto o por producto ancla) → Entrega digital de playlist como archivo adjunto o link automático en el email de confirmación.</div>
+
+  <div class="sl">Paso a paso completo</div>
+  <div class="steps">
+
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-body">
+        <span class="step-tag config">Productos individuales</span>
+        <div class="step-title">Configura cada prenda con sus variantes</div>
+        <div class="step-desc">En <strong>Shopify Admin → Productos → Agregar producto</strong>, crea cada prenda (Camiseta, Esqueleto, Top, etc.). En la sección <strong>Variantes</strong> agrega los dos ejes: <code>Color</code> (Negro, Blanco, Vinotinto, Verde militar, Azul oscuro) y <code>Talla</code> (XS, S, M, L, XL). Cada combinación tendrá su propio precio, SKU e inventario.</div>
+        <div class="step-tip"><strong>Tip:</strong> Pon el precio base (sin envío gratis) como precio principal. Ej: Camiseta = <code>$99.900</code>. El precio ancla con envío gratis se manejará como una opción separada o con la app de bundles.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-body">
+        <span class="step-tag app">App recomendada — gratuita</span>
+        <div class="step-title">Instala una app de bundles: "Bundler – Product Bundles"</div>
+        <div class="step-desc">Ve a la <strong>Shopify App Store</strong> y busca <strong>"Bundler – Product Bundles"</strong> (gratis, más de 1.800 reseñas 5 estrellas). Esta app te permite crear combos con descuento automático sin crear productos nuevos — Shopify aplica el descuento en el carrito al detectar las prendas juntas.</div>
+        <div class="step-tip"><strong>Alternativa:</strong> <strong>"Frequently Bought Together"</strong> o <strong>"UFE Cross Sell"</strong> también funcionan para sugerir combos en la página del producto.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-body">
+        <span class="step-tag config">Bundles simples (2×, 3×)</span>
+        <div class="step-title">Crea los packs de mismo producto</div>
+        <div class="step-desc">En Bundler, crea un bundle tipo <strong>"Mix & Match"</strong>: el cliente selecciona 2 o 3 unidades del mismo producto en colores distintos y el precio total se ajusta automáticamente. Configura así:<br><br>
+        • <strong>Pack 2 Camiseta:</strong> 2 × Camiseta → precio total forzado <code>$219.900</code><br>
+        • <strong>Pack 3 Camiseta:</strong> 3 × Camiseta → precio total forzado <code>$299.700</code><br><br>
+        Repite para cada producto.</div>
+        <div class="step-tip"><strong>Tip visual:</strong> En la descripción del bundle escribe exactamente: <em>"Elige tus 3 colores favoritos — envío gratis incluido al precio de siempre ($99.900/ud)"</em>. Eso cierra la venta.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-body">
+        <span class="step-tag config">Bundles cruzados (outfits y kits)</span>
+        <div class="step-title">Crea los outfits y kits temáticos como productos separados</div>
+        <div class="step-desc">Para outfits como "Kit Gym Beast" o "Outfit Hombre Base", la forma más limpia en Shopify es <strong>crear un producto nuevo</strong> llamado exactamente igual al kit. En variantes incluye los selectores necesarios: <code>Talla Camiseta</code>, <code>Color Camiseta</code>, <code>Talla Pantaloneta</code>, etc.<br><br>
+        Usa la app <strong>"Infinite Options"</strong> (gratis) para agregar campos adicionales de personalización por prenda cuando las variantes nativas no sean suficientes.</div>
+        <div class="step-tip"><strong>Estructura recomendada de colecciones en tu tienda:</strong><br>
+        • Colección: <em>Kits Hombre</em> (Básico, Pro, Elite, Full)<br>
+        • Colección: <em>Kits Mujer</em> (Básico, Pro, Elite, Full)<br>
+        • Colección: <em>Kits Temáticos</em> (Gym Beast, Outdoor, etc.)<br>
+        • Colección: <em>Prendas individuales</em></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">05</div>
+      <div class="step-body">
+        <span class="step-tag free">Envío gratis condicional</span>
+        <div class="step-title">Configura el envío gratis automático</div>
+        <div class="step-desc">En <strong>Shopify Admin → Configuración → Envío y entrega → Tarifas de envío</strong>, crea una tarifa con condición de precio mínimo. Opción A (más simple): <strong>envío gratis para pedidos de $119.900 o más</strong> — cualquier cliente que compre el ancla o más califica automáticamente. Opción B: usa <strong>Shopify Discount Codes</strong> con descuento de $20.000 en envío para activarlo manualmente en campañas.</div>
+        <div class="step-tip"><strong>Recomendación:</strong> Usa la <strong>Opción A</strong> (monto mínimo automático). Es transparente, no requiere código y el cliente ve "¡Envío gratis!" en el carrito cuando agrega el ancla. Aumenta conversión sin fricción.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">06</div>
+      <div class="step-body">
+        <span class="step-tag app">Playlist digital — entrega automática</span>
+        <div class="step-title">Entrega la playlist de Spotify automáticamente con cada compra ancla</div>
+        <div class="step-desc">Tienes dos opciones para entregar la playlist:<br><br>
+        <strong>Opción A — Link en email de confirmación (recomendada):</strong> En <strong>Shopify Admin → Configuración → Notificaciones → Confirmación de pedido</strong>, edita la plantilla y agrega el link de tu playlist pública de Spotify. Aparece en el email que recibe el cliente al comprar.<br><br>
+        <strong>Opción B — Producto digital:</strong> Instala la app <strong>"Sky Pilot"</strong> o <strong>"SendOwl"</strong> (gratis hasta cierto volumen). Crea un producto digital que sea el link de Spotify y asócialo como bonus automático en la compra del ancla o cualquier bundle.</div>
+        <div class="step-tip"><strong>Tip de marca:</strong> Llama la playlist <em>"Hitch Mindset Training Playlist"</em> y diseña una portada con tu branding en Canva. Cada vez que alguien la siga en Spotify, estás haciendo branding orgánico gratuito.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">07</div>
+      <div class="step-body">
+        <span class="step-tag config">Página del producto — estructura</span>
+        <div class="step-title">Optimiza la página para mostrar la escalera de precios</div>
+        <div class="step-desc">En la página de cada producto individual, el orden visual debe ser:<br><br>
+        1. <strong>Precio base</strong> tachado o en gris: <code>$99.900</code><br>
+        2. <strong>Precio ancla destacado</strong>: <strong>$119.900 — Envío gratis + Playlist incluida</strong><br>
+        3. Widget de Bundler sugiriendo pack 2 y pack 3 debajo del botón "Agregar al carrito"<br>
+        4. Sección "Completa tu outfit" con el kit correspondiente por género</div>
+        <div class="step-tip"><strong>Elemento clave:</strong> Agrega una barra de progreso tipo <em>"Te faltan $X para envío gratis"</em> usando la app <strong>"Free Shipping Bar"</strong> (gratis). Cuando el cliente ve que está a $20.000 del envío gratis, sube el ticket promedio de forma natural.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">08</div>
+      <div class="step-body">
+        <span class="step-tag free">Checklist final</span>
+        <div class="step-title">Verifica antes de publicar</div>
+        <div class="step-desc">Antes de lanzar, confirma que todo esté funcionando:</div>
+        <div class="step-tip">
+          ✅ Productos individuales con variantes de color y talla<br>
+          ✅ Bundler instalado y packs 2× y 3× configurados con precio correcto<br>
+          ✅ Kits y outfits como productos separados en sus colecciones<br>
+          ✅ Envío gratis automático desde $119.900<br>
+          ✅ Link de playlist en email de confirmación<br>
+          ✅ Barra "te falta X para envío gratis" activa<br>
+          ✅ Widget de upsell "Completa tu outfit" en cada producto<br>
+          ✅ Prueba de compra de extremo a extremo con una orden de prueba
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-logo">HITCH MINDSET</div>
+  <div class="footer-note">Documento estratégico · Precios & Bundles 2025 · Confidencial</div>
+</footer>
+
+<script>
+function showSec(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('visible');
+  el.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
